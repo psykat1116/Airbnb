@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next"
 import { Nunito, Poppins } from "next/font/google";
 
 import Navbar from "@/components/navbar/Navbar";
@@ -84,6 +85,7 @@ export default async function RootLayout({
         <ToaterProvider />
         <ModalProvider />
         <div className="pb-20 pt-28">{children}</div>
+        <Analytics />
       </body>
     </html>
   );
