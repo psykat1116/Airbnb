@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next"
-import { Nunito, Poppins } from "next/font/google";
+import { Nunito } from "next/font/google";
 
 import Navbar from "@/components/navbar/Navbar";
 import ModalProvider from "@/provider/ModalProvider";
@@ -12,12 +12,6 @@ import "./globals.css";
 const nunito = Nunito({
   weight: ["300", "400", "500", "600", "700", "800", "900", "1000"],
   subsets: ["cyrillic", "latin", "vietnamese"],
-});
-
-const poppoins = Poppins({
-  weight: ["300", "400", "500", "600", "700", "800"],
-  subsets: ["latin", "devanagari"],
-  variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
@@ -80,7 +74,7 @@ export default async function RootLayout({
       <head>
       <script async src="https://checkout.razorpay.com/v1/checkout.js"></script>
       </head>
-      <body className={`${nunito.className} ${poppoins.className}`}>
+      <body className={`${nunito.className}`}>
         <Navbar currentUser={currentUser} />
         <ToaterProvider />
         <ModalProvider />
